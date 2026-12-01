@@ -244,7 +244,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
     });
   });
   //설명 문장도 모션 워드 단어 span으로 나눔
-  splitWords('.mtauto p .motion_phrase', 'motion_word')
+  splitWords('.mtauto p.motion_phrase', 'motion_word')
 
   //카드 큰 제목 단어가 하나씩 차례로 등장
   gsap.from('.feature_card .word', {
@@ -307,7 +307,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
   // 로테이트X 로테이트Y만 바꾸기
   document.querySelectorAll('.tit_card').forEach((card) => {
     const layer = card.querySelector('.tit_layer');
-    //레이어가 없으면 이 카등는 건너뜀
+    //레이어가 없으면 이 카드는 건너뜀
     if (!layer) return;
 
     //카드 위에서 움직일 때 기울기 값을 계산
@@ -318,8 +318,8 @@ document.addEventListener("DOMContentLoaded", (event) => {
       const py = (e.clientY - rect.top) / rect.height;
       console.log(px,py);
       //위아래 위치를 rotateX,Y으로 바꿈
-      const rx = (px - 0.5) * 15;
-      const ry = (py - 0.5) * -22;
+      const rx = (px - 0.5) * -15;
+      const ry = (py - 0.5) * 22;
       //계산한 각도를 안쪽 레이어 transform에 적용
       layer.style.transform = `translateZ(0) rotateX(${rx}deg) rotateY(${ry}deg)`;
 
