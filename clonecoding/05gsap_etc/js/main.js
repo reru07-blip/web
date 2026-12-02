@@ -316,7 +316,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
       //카드 안에서 마우스가 가로로 몇 퍼센트 위치인지 계산
       const px = (e.clientX - rect.left) / rect.width;
       const py = (e.clientY - rect.top) / rect.height;
-      console.log(px,py);
+      console.log(px, py);
       //위아래 위치를 rotateX,Y으로 바꿈
       const rx = (px - 0.5) * -15;
       const ry = (py - 0.5) * 22;
@@ -328,4 +328,45 @@ document.addEventListener("DOMContentLoaded", (event) => {
       })
     });
   });
+
+  const stickybox = document.querySelector('.sticky_box');
+  const processCards = gsap.utils.toArray('.info_section .projects_all .card');
+
+  processCards.forEach((card, index) => {
+    //카드 순서에 맞는 이미지 경로를 만든다
+    const imgUrl = `asset/info${index + 1}.png`;
+
+
+    //카드가 화면 중앙에 들어오는 순간 감지
+    ScrollTrigger.create({
+      trigger: card,
+      start: 'top center',
+      end: 'bottom enter',
+      onEnter: () => changeBg(imgUrl),
+      onEnterBack: () => changeBg(imgUrl),
+    });
+  });
+
+  //스티키 박스의 이미지를 바로 바꾸면 딱딱해서 살짝 줄였다가 다시 키우며 교차
+  function changeBg(imgUrl) {
+    if (!stickybox) return;
+
+    gsap.to(stickybox, {
+      opacity: 0.72,
+      scale: 0.88,
+      duration: 0.2,
+      onComplete: () => {
+        stickybox.style.backgroundImage = `url(${imgUrl})`;
+        gsap.to(stickybox, {
+          opacity: 1,
+          scale: 1,
+          duration: 0.45,
+        });
+      }
+    });
+  }
+
+  //처음 화면에 들어오기 전에 기본 스티키 이미지를 1번으로 세팅
+  changeBg(`asset/info1.png`)
+
 });//end

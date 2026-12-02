@@ -576,14 +576,16 @@ nav {
 .info_section .info_tit h2 {
   line-height: 1.1;
 }
-.section_lead{
+
+.section_lead {
   min-width: 440px;
   margin: 20px 0 24px;
   color: var(--ink);
   font-size: 0.8rem;
   font-weight: 100;
 }
-.sticky_box{
+
+.sticky_box {
   width: 100%;
   height: 42vh;
   background-size: cover;
@@ -605,19 +607,63 @@ nav {
   min-height: 52vh;
   border-radius: 22px;
   padding: clamp(28px, 4vw, 54px);
-  background: #333;
+  background-color: #101113;
+  background-image:
+    linear-gradient(124deg, rgba(255, 255, 255, .88) 0 8%, transparent 18% 28%, rgba(255, 255, 255, .42) 34% 42%, transparent 54% 64%, rgba(255, 255, 255, .78) 72%, transparent 84%),
+    conic-gradient(from 124deg at 52% 48%, color-mix(in oklch, #263d5e 82%, white), #054048, color-mix(in oklch, #101113 92%, black), #03172b, #263d5e),
+    repeating-linear-gradient(132deg, rgba(255, 255, 255, .18) 0 1px, transparent 1px 5px),
+    linear-gradient(214deg, color-mix(in oklch, #101113 88%, black), color-mix(in oklch, #263d5e 44%, white) 50%, color-mix(in oklch, #101113 86%, black));
+  background-blend-mode: screen, color-dodge, overlay, normal;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
-.info_section .projects_all .card::before{
+
+.info_section .projects_all .card::before {
   content: '';
   position: absolute;
   inset: 18px;
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   pointer-events: none;
 }
 
+.process_number {
+  position: absolute;
+  top: 30px;
+  right: 34px;
+  color: rgba(242, 208, 70, 0.58);
+  font-family: var(--en-lang2);
+  font-size: clamp(4rem, 9vw, 8rem);
+  line-height: 1;
+}
+
+.info_section .projects_all h4 {
+  position: relative;
+  max-width: 11ch;
+  margin-bottom: 18px;
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1;
+}
+
+.info_section .projects_all p {
+  position: relative;
+  max-width: 560px;
+  color: rgba(233, 238, 245, 0.76);
+  font-size: 1.04rem;
+}
+
 /* pin_scene */
-.pin_scene{
+.pin_scene {
   height: 100vh;
-  background: #ddd;
+  background-color: #101827;
+  background-image:
+    radial-gradient(circle at 18% 26%, color-mix(in oklch, #c86509 88%, white) 0 14%, transparent 38%),
+    radial-gradient(circle at 82% 22%, color-mix(in oklch, #101827 74%, white) 0 16%, transparent 42%),
+    repeating-radial-gradient(circle at 52% 58%, transparent 0 25px, color-mix(in oklch, #c86509 34%, transparent) 26px 27px, transparent 28px 50px),
+    conic-gradient(from 118deg at 50% 50%, #c86509, #101827, color-mix(in oklch, #c86509 42%, #101827), #c86509);
+  background-blend-mode: screen, lighten, overlay, normal;
+  z-index: 2;
+  overflow: hidden;
+
 }
