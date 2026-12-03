@@ -370,7 +370,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
   changeBg(`asset/info1.png`)
 
 
-  const pinbg = document.getElementById('pin_bg');
+  const pinBg = document.getElementById('pin_bg');
   const photos = gsap.utils.toArray('.photo');
 
   //showcase 섹션은 화면을 고정한 상태에서 사진들이 차례대로 올라옴
@@ -394,7 +394,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
   });
 
   //배경 이미지를 살짝 흐리고 키워서 뒤로 밀리는 느낌을 만듬
-  pinTl.to(pinbg, {
+  pinTl.to(pinBg, {
     filter: 'blur(12px)',
     scale: 1.06,
     duration: 1,
@@ -414,7 +414,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
 
 
     //사진을 숨겨진 시작상태에서 보이는 상태로 이동
-    pinTl, fromTo(photo, {
+    pinTl.fromTo(photo, {
       opacity: 0,
       y: 1080,
       scale: 0.4,
@@ -424,7 +424,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
       opacity: 1,
       y: 0,
       scale: 1,
-      filter: 'blur(0)',
+      filter: 'blur(0px)',
       rotate: (index % 2) ? 5 : -5,
       duration: 0.85,
       ease: 'power3.out',//빠르게 올라온 뒤 부드럽게 멈추게 함
