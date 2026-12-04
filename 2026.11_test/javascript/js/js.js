@@ -437,4 +437,21 @@ document.addEventListener("DOMContentLoaded", (event) => {
     duration: 0.8,
     ease: 'none',
   }, '>0.1');
+
+  function totalWidth(){
+    const wrap = document.querySelector('.horizontal_section');
+    const track = document.querySelector('.track');
+    if(!wrap || !track) return 0;
+    return Math.max(0, track.scrollWidth - wrap.clientWidth);
+  }
+
+  const horizontalTween = gsap.to('.track',{
+    x: () => -totalWidth(),
+    ease: 'none',
+    scrollTrigger:{
+      trigger:'.horizontal_section',
+      start: 'top top',
+      end: () => '+=' + (totalWidth() + window.innerWidth * 0.45),
+    }
+  });
 });//end
